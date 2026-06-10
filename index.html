@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zap Groups | Multi-Business Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#4d4635",
+                        "tertiary-fixed": "#e3e2e2",
+                        "background": "#131313",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-tertiary-container": "#444545",
+                        "surface-bright": "#3a3939",
+                        "surface-tint": "#e9c349",
+                        "surface-container-highest": "#353534",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "on-background": "#e5e2e1",
+                        "primary-container": "#d4af37",
+                        "surface-variant": "#353534",
+                        "surface-dim": "#131313",
+                        "inverse-primary": "#735c00",
+                        "on-surface": "#e5e2e1",
+                        "surface": "#131313",
+                        "outline": "#99907c",
+                        "secondary": "#c8c6c5",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-primary-container": "#554300",
+                        "on-primary": "#3c2f00",
+                        "tertiary-container": "#b3b3b3",
+                        "on-primary-fixed": "#241a00",
+                        "primary": "#f2ca50",
+                        "on-secondary": "#313030",
+                        "inverse-surface": "#e5e2e1",
+                        "on-surface-variant": "#d0c5af",
+                        "secondary-container": "#474746",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffe088",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary": "#cfcece",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#e9c349",
+                        "inverse-on-surface": "#313030"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px",
+                        "gutter": "32px",
+                        "section-gap": "120px",
+                        "margin-tablet": "40px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-md": ["Montserrat"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-lg": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #E5E2E1;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 1);
+            transform: translateY(-4px);
+        }
+
+        .gold-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gold-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .gold-shimmer:hover::after {
+            opacity: 1;
+        }
+
+        .diamond-list {
+            list-style: none;
+        }
+
+        .diamond-list li {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .diamond-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            width: 8px;
+            height: 8px;
+            background: #D4AF37;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.95) 100%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-primary/30">
+<div class="flex justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto">
+<span class="font-display-lg text-headline-md text-primary tracking-tighter uppercase">Zap Groups</span>
+<div class="hidden md:flex gap-10">
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#jewellery">Jewellery</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#automobile">Automobile</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#real-estate">Real Estate</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#about">About</a>
+<a class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors duration-300" href="#process">Process</a>
+</div>
+<button class="px-8 py-3 border border-primary/50 text-primary font-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all duration-300 Active:scale-95">
+                Request Consultation
+            </button>
+</div>
+</nav>
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury Assets Hero" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ORq3lCxgTQxpIbFgMgADSbi_3RmQUXz09r2VH1RwrVENVSULw4DnBV0w2-sCUFFNz3FlzYjSa_XSddCDBVdQ5y3r2xsZ1JdIBGD0wu_Hvk7nCnB5uQ1SOs9M6aNC9_wpChxEuxm3J_TeBhDuNH9IeRDs9QLQ3MLY9l9ew32vdbvEmX7YLAKFeWMUVF5N7IMWzeWiKAje1bUA2to28zzyNM23f_E6fKqlqxVYblotBcKZ7hKAEJpnKzhNWpm1N0kFqnSth1cmFY8"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-4xl space-y-8 animate-fade-in">
+<h1 class="font-display-lg text-display-lg text-on-background tracking-tight">
+                    Multi-Business Opportunities Under One <span class="text-primary italic">Trusted Zap Groups</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    Delivering excellence across Jewellery, Automobile, and Real Estate through strategic vision and institutional discipline. We transform high-value assets into legacy opportunities.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 pt-6">
+<button class="px-12 py-5 bg-primary text-on-primary font-label-lg uppercase tracking-widest hover:brightness-110 transition-all Active:scale-95">
+                        Explore Our Services
+                    </button>
+<button class="px-12 py-5 border border-primary text-primary font-label-lg uppercase tracking-widest hover:bg-primary/10 transition-all Active:scale-95">
+                        Contact Us
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="space-y-10">
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">A Legacy of Diversified Excellence</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Zap Groups Investment Group is an institutional-grade firm specializing in the acquisition and management of premium assets. Our multi-vertical approach allows us to identify unique market synergies that smaller, specialized firms often overlook.
+                </p>
+<div class="grid grid-cols-2 gap-10">
+<div class="space-y-2">
+<span class="block font-display-lg text-headline-lg text-primary">03</span>
+<span class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface">Business Verticals</span>
+</div>
+<div class="space-y-2">
+<span class="block font-display-lg text-headline-lg text-primary">500+</span>
+<span class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface">Trusted Network</span>
+</div>
+<div class="space-y-2">
+<span class="block font-display-lg text-headline-lg text-primary">High</span>
+<span class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface">Premium Services</span>
+</div>
+<div class="space-y-2">
+<span class="block font-display-lg text-headline-lg text-primary">∞</span>
+<span class="font-label-lg text-label-lg uppercase tracking-widest text-on-surface">Growth Logic</span>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 border border-primary/20 translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-700"></div>
+<img class="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A sophisticated close-up of a high-end luxury watch on a velvet cushion next to a gold pen and a leather-bound notebook. The scene is lit with warm, dramatic side lighting emphasizing texture and quality. The color palette is rich blacks, deep charcoal, and vibrant polished gold, embodying the quiet luxury aesthetic of an institutional investment firm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMVpl-2aIRVqPUSuctxay7Cgu7IMrvHPP_37gQz-CpJuPTieti05IVdQSgQf2hn6DH7l-F8uenexWym2ye_bqizuTLz_MWOuRLI39rdkURi9Xx_yIELGJcMXYB8Vqm2d8e0U-z3y06wFQ85C3rN587CL8I-fwPPVXuxwvINf-kv44gVUmypyHwu34OPvsNUz1SQ2xBAKaV4mm2PEEp4BMzBmQkMHjpLPdeAqaA7L4MgRKeS4jAxYjnmTOPukxCmDvH9hOkQVDiKmE"/>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface-container-lowest" id="jewellery">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-stretch">
+<div class="relative h-[400px] lg:h-auto overflow-hidden">
+<img alt="Jewellery Portfolio" class="w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDILXgdt3gWZk6ZqmDo9qQIUVLwjD2pw62lt2-qimnu5bBuuwrECyMzoaQYS6htn5LlmeSivwNGFEmNDZpGuPV9oE6jZDvbOJT0ODS6Jf3ozmlbkZshCq2RqR0bBSxgV4eimdJSL-VJxCUClfRi1BMWNLoIL7X-9Jx66hiknNJmgDk42bfnwAO-KrlF_lVglyWZTbE_ayvzkYSwbQN4dnPNOOp2lW2vpaEEEqoByF-kiiPxnqqtDeonKIvwGdO_tZ_5OmnQB-VPk3w"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent"></div>
+</div>
+<div class="glass-card p-12 lg:p-20 flex flex-col justify-center space-y-8">
+<span class="font-label-lg text-label-md text-primary tracking-[0.2em] uppercase">Vertical 01</span>
+<h3 class="font-headline-lg text-headline-lg">Gold Trading &amp; Investment Solutions</h3>
+<ul class="diamond-list space-y-4 font-body-lg text-on-surface-variant">
+<li>Institutional Gold Bullion Procurement</li>
+<li>Global Trading Infrastructure Access</li>
+<li>Secure Physical Vaulting Solutions</li>
+<li>Portfolio Diversification Advisory</li>
+</ul>
+<button class="w-fit px-10 py-4 border border-primary text-primary font-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+                    View Jewellery Portfolio
+                </button>
+</div>
+</div>
+</section>
+<section class="py-section-gap" id="automobile">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-stretch">
+<div class="glass-card p-12 lg:p-20 flex flex-col justify-center space-y-8 order-2 lg:order-1">
+<span class="font-label-lg text-label-md text-primary tracking-[0.2em] uppercase">Vertical 02</span>
+<h3 class="font-headline-lg text-headline-lg">Premium Automotive Solutions</h3>
+<ul class="diamond-list space-y-4 font-body-lg text-on-surface-variant">
+<li>Exclusive Luxury Fleet Procurement</li>
+<li>Investment-Grade Classic Car Sourcing</li>
+<li>Off-Market Acquisition Services</li>
+<li>Global Logistics &amp; Export Logistics</li>
+</ul>
+<button class="w-fit px-10 py-4 border border-primary text-primary font-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+                    View Automotive Fleet
+                </button>
+</div>
+<div class="relative h-[400px] lg:h-auto overflow-hidden order-1 lg:order-2">
+<img alt="Automotive Portfolio" class="w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlTSZsHqhxFxqpWmOwCInQox7lKImPwI5DSI0snJmRrIT9kVEH3wBqsgE4ssMFG2uizE6y1BacTLbvCxr_hyZlAS8jY21rYQ55dghf1u7Ta47yerWCQ24t5hvXmu2Qm0LqiFhxZqPJ8Pp6N-76IwD2IJQN4PVVD-CgY_80L6UJLCtQFhE-EiS6_iwFkk73Jtj_eKBP1keIuUGMwdMX558CW7iA2hAVaaYn0U1_atQIIvuh-vccD4PFDzGq27JKnRTdY5JD6gXc_4Q"/>
+<div class="absolute inset-0 bg-gradient-to-l from-background/60 to-transparent"></div>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface-container-lowest" id="real-estate">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-stretch">
+<div class="relative h-[400px] lg:h-auto overflow-hidden">
+<img alt="Real Estate Portfolio" class="w-full h-full object-cover transition-transform duration-[2000ms] hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYrf60Hhj6O_9zT-WJ4MKTK5hM7Axuh2IiTWVYmDp_HBl7DE7QPuLXNFDb8xD8FUFuQDoyh-V66qwhVoibtGx4bip7rdLULe5duWO-DU4GNwIeEqRIN2l-YymwoTWS2Z14dLhaLM07uE-1_bQKL3JG_5yB2XLczaRfx2bUVopDVcQsp0qgPpDrfXHSCXkOoKfg6B65OuHScYrQxioQjgFoMTNALKfTXAWtJPnDvtWjaNDBVdd-KI0hmG-R_YX8WqBd-Hvg8_MOnF8"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background/60 to-transparent"></div>
+</div>
+<div class="glass-card p-12 lg:p-20 flex flex-col justify-center space-y-8">
+<span class="font-label-lg text-label-md text-primary tracking-[0.2em] uppercase">Vertical 03</span>
+<h3 class="font-headline-lg text-headline-lg">Property Investment &amp; Land Solutions</h3>
+<ul class="diamond-list space-y-4 font-body-lg text-on-surface-variant">
+<li>Strategic Land Bank Acquisition</li>
+<li>Luxury Residential Development Access</li>
+<li>Commercial Real Estate Portfolio Management</li>
+<li>Joint-Venture Opportunity Mapping</li>
+</ul>
+<button class="w-fit px-10 py-4 border border-primary text-primary font-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">
+                    Explore Properties
+                </button>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center space-y-6 mb-20">
+<h2 class="font-headline-lg text-headline-lg">The Zap Groups Advantage</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Foundations built on trust, transparency, and elite execution.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">handshake</span>
+<h4 class="font-headline-md text-headline-md">Trusted Network</h4>
+<p class="font-body-md text-on-surface-variant">Leveraging exclusive relationships across three continents to provide unique market access.</p>
+</div>
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">visibility</span>
+<h4 class="font-headline-md text-headline-md">Transparent Transactions</h4>
+<p class="font-body-md text-on-surface-variant">Full ledger visibility and institutional reporting for every asset class we manage.</p>
+</div>
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">sell</span>
+<h4 class="font-headline-md text-headline-md">Competitive Pricing</h4>
+<p class="font-body-md text-on-surface-variant">Direct sourcing models that eliminate intermediaries and maximize investor value.</p>
+</div>
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">verified_user</span>
+<h4 class="font-headline-md text-headline-md">Premium Customer Service</h4>
+<p class="font-body-md text-on-surface-variant">Bespoke concierge support tailored to the specific needs of institutional partners.</p>
+</div>
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">trending_up</span>
+<h4 class="font-headline-md text-headline-md">Investment Opportunities</h4>
+<p class="font-body-md text-on-surface-variant">Early-stage access to high-yield developments and off-market asset portfolios.</p>
+</div>
+<div class="glass-card gold-shimmer p-10 space-y-6">
+<span class="material-symbols-outlined text-primary text-5xl">history</span>
+<h4 class="font-headline-md text-headline-md">Long-Term Relationships</h4>
+<p class="font-body-md text-on-surface-variant">We prioritize generational legacy over short-term gains, fostering enduring Zap Groupss.</p>
+</div>
+</div>
+</section>
+<section class="py-section-gap bg-surface-container-low px-margin-desktop" id="process">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center mb-24">Strategic Integration Process</h2>
+<div class="relative">
+<div class="hidden lg:block absolute top-12 left-0 w-full h-[1px] bg-primary/30 z-0"></div>
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-12 relative z-10">
+<div class="flex flex-col items-center text-center space-y-6 group">
+<div class="w-24 h-24 rounded-full glass-card flex items-center justify-center border-primary group-hover:scale-110 transition-transform">
+<span class="font-display-lg text-headline-md text-primary">01</span>
+</div>
+<div class="space-y-2">
+<h5 class="font-headline-md text-body-lg font-bold">Consultation</h5>
+<p class="font-body-md text-on-surface-variant text-sm">Identifying goals and identifying synergy points.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-6 group">
+<div class="w-24 h-24 rounded-full glass-card flex items-center justify-center border-primary group-hover:scale-110 transition-transform">
+<span class="font-display-lg text-headline-md text-primary">02</span>
+</div>
+<div class="space-y-2">
+<h5 class="font-headline-md text-body-lg font-bold">Evaluation</h5>
+<p class="font-body-md text-on-surface-variant text-sm">Rigorous due diligence and risk assessment.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-6 group">
+<div class="w-24 h-24 rounded-full glass-card flex items-center justify-center border-primary group-hover:scale-110 transition-transform">
+<span class="font-display-lg text-headline-md text-primary">03</span>
+</div>
+<div class="space-y-2">
+<h5 class="font-headline-md text-body-lg font-bold">Proposal</h5>
+<p class="font-body-md text-on-surface-variant text-sm">Bespoke investment and operational blueprint.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-6 group">
+<div class="w-24 h-24 rounded-full glass-card flex items-center justify-center border-primary group-hover:scale-110 transition-transform">
+<span class="font-display-lg text-headline-md text-primary">04</span>
+</div>
+<div class="space-y-2">
+<h5 class="font-headline-md text-body-lg font-bold">Execution</h5>
+<p class="font-body-md text-on-surface-variant text-sm">Seamless implementation and deployment.</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-6 group">
+<div class="w-24 h-24 rounded-full glass-card flex items-center justify-center border-primary group-hover:scale-110 transition-transform">
+<span class="font-display-lg text-headline-md text-primary">05</span>
+</div>
+<div class="space-y-2">
+<h5 class="font-headline-md text-body-lg font-bold">Support</h5>
+<p class="font-body-md text-on-surface-variant text-sm">Ongoing management and performance reporting.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg mb-12">Upcoming Opportunities</h2>
+<div class="space-y-6">
+<div class="glass-card p-8 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-primary/5 transition-colors">
+<div class="space-y-2">
+<span class="font-label-lg text-label-md text-primary uppercase tracking-widest">Real Estate</span>
+<h4 class="font-headline-md text-headline-md">Skyline Heights Luxury Penthouse Series</h4>
+</div>
+<button class="px-8 py-3 bg-primary text-on-primary font-label-lg uppercase tracking-widest Active:scale-95">Register Interest</button>
+</div>
+<div class="glass-card p-8 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-primary/5 transition-colors">
+<div class="space-y-2">
+<span class="font-label-lg text-label-md text-primary uppercase tracking-widest">Automobile</span>
+<h4 class="font-headline-md text-headline-md">Hypercar Heritage Private Allocation</h4>
+</div>
+<button class="px-8 py-3 bg-primary text-on-primary font-label-lg uppercase tracking-widest Active:scale-95">Register Interest</button>
+</div>
+<div class="glass-card p-8 flex flex-col md:flex-row justify-between items-center gap-6 hover:bg-primary/5 transition-colors">
+<div class="space-y-2">
+<span class="font-label-lg text-label-md text-primary uppercase tracking-widest">Jewellery</span>
+<h4 class="font-headline-md text-headline-md">Reserve Bullion Batch #24-A</h4>
+</div>
+<button class="px-8 py-3 bg-primary text-on-primary font-label-lg uppercase tracking-widest Active:scale-95">Register Interest</button>
+</div>
+</div>
+</section>
+<section class="py-section-gap px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-section-gap">
+<div class="space-y-10">
+<h2 class="font-display-lg text-headline-lg">Let’s Build Opportunities Together</h2>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">Connect with our institutional desk to explore bespoke Zap Groups models tailored to your investment objectives.</p>
+<div class="space-y-6 pt-4">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 glass-card flex items-center justify-center"><span class="material-symbols-outlined text-primary">mail</span></div>
+<span class="font-body-lg">invest@Zap Groups-group.com</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 glass-card flex items-center justify-center"><span class="material-symbols-outlined text-primary">call</span></div>
+<span class="font-body-lg">+44 (0) 20 7946 0123</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 glass-card flex items-center justify-center"><span class="material-symbols-outlined text-primary">location_on</span></div>
+<span class="font-body-lg">Mayfair, London, United Kingdom</span>
+</div>
+</div>
+</div>
+<form class="glass-card p-12 space-y-8">
+<div class="space-y-4">
+<label class="block font-label-lg text-label-lg uppercase tracking-widest text-primary">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary text-on-surface py-3 transition-all" placeholder="Enter your full name" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="block font-label-lg text-label-lg uppercase tracking-widest text-primary">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary text-on-surface py-3 transition-all" placeholder="email@example.com" type="email"/>
+</div>
+<div class="space-y-4">
+<label class="block font-label-lg text-label-lg uppercase tracking-widest text-primary">Phone Number</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary text-on-surface py-3 transition-all" placeholder="+1 (000) 000-0000" type="tel"/>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block font-label-lg text-label-lg uppercase tracking-widest text-primary">Service Interest</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary text-on-surface py-3 transition-all appearance-none cursor-pointer">
+<option class="bg-background">Jewellery &amp; Gold</option>
+<option class="bg-background">Automotive Assets</option>
+<option class="bg-background">Real Estate Portfolios</option>
+<option class="bg-background">General Consultation</option>
+</select>
+</div>
+<div class="space-y-4">
+<label class="block font-label-lg text-label-lg uppercase tracking-widest text-primary">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary text-on-surface py-3 transition-all resize-none" placeholder="How can we assist you?" rows="4"></textarea>
+</div>
+<button class="w-full py-5 bg-primary text-on-primary font-label-lg uppercase tracking-widest hover:brightness-110 transition-all Active:scale-95">
+                        Submit Inquiry
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<footer class="w-full py-section-gap border-t border-primary/20 bg-surface-container-lowest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1 space-y-6">
+<span class="font-display-lg text-headline-md text-primary uppercase">Zap Groups</span>
+<p class="font-body-md text-on-surface-variant">Defining the standard of multi-business excellence through institutional discipline and elite market access.</p>
+</div>
+<div class="space-y-6">
+<h5 class="font-label-lg text-label-lg uppercase tracking-widest text-primary">Quick Links</h5>
+<div class="flex flex-col gap-4 font-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Our Group</a>
+<a class="hover:text-primary transition-colors" href="#">Our Verticals</a>
+<a class="hover:text-primary transition-colors" href="#">Investor Relations</a>
+<a class="hover:text-primary transition-colors" href="#">Annual Report</a>
+</div>
+</div>
+<div class="space-y-6">
+<h5 class="font-label-lg text-label-lg uppercase tracking-widest text-primary">Support</h5>
+<div class="flex flex-col gap-4 font-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Investment Disclosure</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+<div class="space-y-6">
+<h5 class="font-label-lg text-label-lg uppercase tracking-widest text-primary">Newsletter</h5>
+<p class="font-body-md text-on-surface-variant">Exclusive insights delivered to your inbox monthly.</p>
+<div class="flex border-b border-primary/30">
+<input class="bg-transparent border-0 focus:ring-0 text-sm py-2 flex-grow" placeholder="Your Email" type="email"/>
+<button class="text-primary hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-20 pt-8 border-t border-primary/10 px-margin-desktop max-w-container-max mx-auto text-center font-body-md text-on-surface-variant opacity-60">
+            © 2024 Zap Groups Investment Group. All rights reserved.
+        </div>
+</footer>
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.gold-shimmer');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // For direct inline access if CSS variables are used
+                const after = card.querySelector('::after');
+                if (after) {
+                    after.style.transform = `translate(${x - rect.width}px, ${y - rect.height}px)`;
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            const animateIn = () => {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            }
+            
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) animateIn();
+                });
+            }, {threshold: 0.1});
+            
+            io.observe(section);
+        });
+    </script>
+</body></html>
